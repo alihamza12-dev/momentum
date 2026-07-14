@@ -1,0 +1,11 @@
+{
+  "name": "momentum",
+  "version": "1.0.0",
+  "description": "A tiny, beautiful focus timer with a built-in task list.",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "keywords": ["focus", "timer", "pomodoro", "productivity"],
+  "license": "MIT"
+}

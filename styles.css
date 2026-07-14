@@ -1,0 +1,107 @@
+:root{
+  --bg:#0b0b12;
+  --card:rgba(255,255,255,.04);
+  --stroke:rgba(255,255,255,.09);
+  --text:#f4f4fb;
+  --muted:#9aa0b4;
+  --accent:#7c5cff;
+  --accent2:#00e0c6;
+  --ring-track:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(1100px 700px at 15% -10%, rgba(124,92,255,.20), transparent 60%),
+    radial-gradient(900px 600px at 110% 10%, rgba(0,224,198,.14), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 20px;
+  -webkit-font-smoothing:antialiased;
+}
+.app{
+  width:100%;
+  max-width:920px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:22px;
+}
+@media(max-width:760px){ .app{grid-template-columns:1fr} }
+
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 6px 20px rgba(124,92,255,.45);
+}
+.brand h1{font-size:18px;font-weight:650;letter-spacing:.2px}
+.brand span{color:var(--muted);font-weight:500}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  padding:26px;
+  backdrop-filter:blur(14px);
+}
+
+.timer{display:flex;flex-direction:column;align-items:center;text-align:center}
+.modes{display:flex;gap:8px;background:rgba(255,255,255,.05);padding:5px;border-radius:14px;margin-bottom:26px}
+.modes button{
+  border:0;background:transparent;color:var(--muted);
+  font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.2s;
+}
+.modes button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0b12}
+
+.dial{position:relative;width:230px;height:230px;margin:4px 0 6px}
+.dial svg{transform:rotate(-90deg)}
+.dial .time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .time b{font-size:52px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.dial .time small{color:var(--muted);font-size:12px;margin-top:4px;text-transform:uppercase;letter-spacing:2px}
+
+.controls{display:flex;gap:12px;margin-top:24px}
+.btn{
+  border:1px solid var(--stroke);background:rgba(255,255,255,.04);color:var(--text);
+  font-size:15px;font-weight:600;padding:13px 26px;border-radius:14px;cursor:pointer;transition:.15s;
+}
+.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.22)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0b12;border:0}
+.btn:active{transform:translateY(0) scale(.98)}
+
+.stat{margin-top:22px;color:var(--muted);font-size:13px}
+.stat b{color:var(--accent2)}
+
+.tasks h2{font-size:15px;font-weight:650;margin-bottom:4px}
+.tasks p.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.add{display:flex;gap:10px;margin-bottom:16px}
+.add input{
+  flex:1;background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:12px;
+  padding:12px 14px;color:var(--text);font-size:14px;outline:none;
+}
+.add input:focus{border-color:var(--accent)}
+.add button{
+  border:0;border-radius:12px;width:46px;font-size:22px;color:#0b0b12;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+ul{list-style:none;display:flex;flex-direction:column;gap:10px;max-height:280px;overflow:auto}
+li{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:13px;
+  background:rgba(255,255,255,.03);border:1px solid var(--stroke);transition:.15s;
+}
+li .check{
+  width:22px;height:22px;border-radius:7px;border:1.5px solid var(--muted);cursor:pointer;flex:none;
+  display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+li.done .check{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+li.done .check::after{content:"✓";color:#0b0b12;font-size:13px;font-weight:800}
+li span{flex:1;font-size:14px}
+li.done span{text-decoration:line-through;color:var(--muted)}
+li .del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;opacity:0;transition:.15s}
+li:hover .del{opacity:1}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 0}
+footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;opacity:.7}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Momentum — Focus Timer</title>
+<meta name="description" content="A tiny, beautiful focus timer to help you get into flow and stay there." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%237c5cff' stroke-width='10'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%2300e0c6' stroke-width='10' stroke-dasharray='180 400' stroke-linecap='round' transform='rotate(-90 50 50)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Timer -->
+    <section class="card timer">
+      <div class="brand" style="align-self:flex-start">
+        <div class="logo"></div>
+        <h1>Momentum <span>· focus</span></h1>
+      </div>
+
+      <div class="modes" id="modes">
+        <button data-min="25" class="active">Focus</button>
+        <button data-min="5">Short</button>
+        <button data-min="15">Long</button>
+      </div>
+
+      <div class="dial">
+        <svg width="230" height="230" viewBox="0 0 230 230">
+          <circle cx="115" cy="115" r="104" fill="none" stroke="var(--ring-track)" stroke-width="12"/>
+          <circle id="progress" cx="115" cy="115" r="104" fill="none" stroke="url(#g)" stroke-width="12"
+                  stroke-linecap="round" stroke-dasharray="653.45" stroke-dashoffset="0"/>
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7c5cff"/>
+              <stop offset="1" stop-color="#00e0c6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="time">
+          <b id="clock">25:00</b>
+          <small id="label">Focus</small>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="startBtn">Start</button>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+      <div class="stat">Sessions today: <b id="sessions">0</b></div>
+    </section>
+
+    <!-- Tasks -->
+    <section class="card tasks">
+      <h2>Today's focus</h2>
+      <p class="sub">What are you shipping today?</p>
+      <div class="add">
+        <input id="taskInput" placeholder="Add a task and press enter…" maxlength="80"/>
+        <button id="addBtn">+</button>
+      </div>
+      <ul id="list"></ul>
+      <div class="empty" id="empty">No tasks yet — add your first one ✨</div>
+      <footer>Built with Momentum · your data stays in this browser</footer>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
